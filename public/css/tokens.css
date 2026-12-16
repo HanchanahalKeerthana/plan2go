@@ -1,0 +1,41 @@
+/* Plan 2 Go design tokens. Change colours, type and spacing here and every page follows. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/fraunces-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/instrument-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  /* Palette */
+  --forest:#12332B;
+  --forest-2:#1B4A3F;
+  --charcoal:#1C1F1E;
+  --ivory:#F6F1E7;
+  --beige:#E9DFCC;
+  --sage:#8FA595;
+  --sage-soft:#C9D5CC;
+  --terracotta:#C4673F;
+  --terracotta-ink:#A94A25;   /* buttons and text: passes contrast on ivory */
+
+  /* Type */
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1.0625rem; --fs-lg:1.3125rem;
+  --fs-xl:clamp(1.6rem,2.6vw,2.25rem); --fs-2xl:clamp(2.1rem,4.4vw,3.5rem); --fs-hero:clamp(2.9rem,7.6vw,6.6rem);
+
+  /* Space and shape */
+  --gutter:clamp(1rem,4vw,2.5rem);
+  --section-y:clamp(4.5rem,9vw,8rem);
+  --r-sm:12px; --r-md:20px; --r-lg:32px; --r-pill:999px;
+  --maxw:1240px;
+
+  /* Elevation (tinted with forest, not neutral grey) */
+  --shadow-soft:0 18px 40px -22px rgba(18,51,43,.45);
+  --shadow-lift:0 34px 60px -28px rgba(10,28,23,.6);
+
+  /* Glass */
+  --glass-dark:rgba(18,51,43,.5);
+  --glass-light:rgba(246,241,231,.14);
+  --glass-line:rgba(246,241,231,.22);
+}

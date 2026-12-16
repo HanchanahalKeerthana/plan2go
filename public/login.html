@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Plan 2 Go</title>
+  <meta name="description" content="Log in to Plan 2 Go.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app auth" data-auth="none" data-redirect-authed="dashboard.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="auth-shell">
+<aside class="auth-art"><div class="ph ph--mountain"><img class="ph__img" src="assets/images/general/auth-side.jpg" alt=""></div>
+<!-- ADD AUTH PAGE IMAGE HERE: public/assets/images/general/auth-side.jpg -->
+<div class="auth-art__text"><h2>Pick up where your route left off.</h2><p>Your trips, saved places and companion requests are waiting.</p></div></aside>
+<section class="auth-form"><form id="loginForm" novalidate>
+<h1>Log in</h1><p class="muted">New here? <a href="register.html">Create an account</a></p>
+<div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn-p2g btn-p2g--forest w-100" type="submit">Log in</button>
+<div class="divider-or">or</div>
+<!-- GOOGLE SIGN-IN SLOT: enabled later through src/integrations/google-auth (see its README). Hidden until configured. -->
+<button class="btn-p2g btn-google" type="button" id="googleBtn" hidden disabled>Continue with Google</button>
+</form></section></main>
+<div id="p2g-nav"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

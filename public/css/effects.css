@@ -1,0 +1,15 @@
+/* Selective CSS-only depth and motion. Nothing here needs JavaScript. */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@keyframes drift-slow{from{transform:translateX(2%)}to{transform:translateX(-2%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+
+/* Hover tilt: perspective on the wrapper, rotation on the child */
+.tilt-wrap{perspective:1000px}
+.tilt{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s;transform-style:preserve-3d;will-change:transform}
+@media (hover:hover){
+  .tilt:hover{transform:rotateX(5deg) rotateY(-7deg) translateZ(14px);box-shadow:var(--shadow-lift)}
+  .tilt--alt:hover{transform:rotateX(5deg) rotateY(7deg) translateZ(14px)}
+}

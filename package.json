@@ -1,0 +1,19 @@
+{
+  "name": "plan2go",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plan 2 Go - Travel Planning and Companion Discovery System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node db/migrate.js",
+    "seed": "node db/seed.js",
+    "setup": "node db/migrate.js && node db/seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,60 @@
+/* ---------- Buttons ---------- */
+.btn-p2g{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.6rem;border-radius:var(--r-pill);border:1.5px solid transparent;font:500 var(--fs-sm)/1 var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn-p2g:hover{transform:translateY(-2px)}
+.btn-p2g--primary{background:var(--terracotta-ink);color:#fff}
+.btn-p2g--primary:hover{background:#933f1e;color:#fff}
+.btn-p2g--light{background:var(--glass-light);color:var(--ivory);border-color:var(--glass-line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-p2g--light:hover{background:rgba(246,241,231,.26);color:#fff}
+.btn-p2g--forest{background:var(--forest);color:var(--ivory)}
+.btn-p2g--forest:hover{background:var(--forest-2);color:#fff}
+.btn-p2g--line{border-color:var(--forest);color:var(--forest);background:transparent}
+.btn-p2g--line:hover{background:var(--forest);color:var(--ivory)}
+.link-quiet{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.link-quiet:hover{text-decoration-thickness:2px}
+
+/* ---------- Glass ---------- */
+.glass{background:var(--glass-dark);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);color:var(--ivory)}
+
+/* ---------- Image slot with designed placeholder ----------
+   <div class="ph ph--mountain" role="img" aria-label="..."><img class="ph__img" src="..." alt=""></div>
+   The themed CSS scene shows until the photograph exists. The <img> sits on top with object-fit:cover.
+   If the file is missing, js/img-fallback.js hides the <img> so no broken-image icon ever appears. */
+.ph{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#9DB8B0 0%,#D9D2BC 100%)}
+.ph::before,.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:0;pointer-events:none}
+.ph__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ph__img.is-missing{display:none}
+.ph--zoom:hover .ph__img{transform:scale(1.06)}
+.ph--shade::after{display:none}
+.ph__shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,28,23,0) 45%,rgba(10,28,23,.72) 100%);pointer-events:none}
+
+.ph--mountain{background:radial-gradient(circle at 74% 24%,#F3DDB6 0 7%,transparent 7.5%),linear-gradient(180deg,#6E9A9A 0%,#B9CDBF 55%,#E5D9BC 100%)}
+.ph--mountain::before{height:62%;background:linear-gradient(180deg,#5E7F78,#35574F);clip-path:polygon(0 100%,0 58%,14% 36%,26% 54%,40% 18%,55% 50%,68% 30%,82% 52%,92% 38%,100% 52%,100% 100%)}
+.ph--mountain::after{height:38%;background:linear-gradient(180deg,#244B41,#12332B);clip-path:polygon(0 100%,0 55%,18% 30%,34% 58%,52% 26%,70% 56%,86% 34%,100% 52%,100% 100%)}
+
+.ph--beach{background:radial-gradient(circle at 30% 30%,#FBE4BD 0 8%,transparent 8.6%),linear-gradient(180deg,#F2C79B 0%,#F4E1C4 38%,#79B3B0 38.2%,#4F8F93 62%,#E8D5AE 62.2%,#D9C193 100%)}
+.ph--beach::before{height:30%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));clip-path:polygon(0 40%,12% 20%,28% 42%,46% 18%,64% 42%,82% 20%,100% 40%,100% 100%,0 100%);bottom:36%}
+.ph--beach::after{height:18%;background:linear-gradient(180deg,#CFB27F,#B99A68)}
+
+.ph--forest{background:linear-gradient(180deg,#A8C0A8 0%,#6F9A83 60%,#35604F 100%)}
+.ph--forest::before{height:70%;background:linear-gradient(180deg,#3F6B58,#1F4538);clip-path:polygon(0 100%,0 45%,5% 20%,10% 45%,15% 12%,21% 46%,27% 22%,33% 48%,39% 8%,45% 44%,51% 20%,58% 50%,64% 14%,70% 46%,76% 24%,83% 50%,89% 10%,95% 44%,100% 24%,100% 100%)}
+.ph--forest::after{height:42%;background:linear-gradient(180deg,#1C4034,#0E2B22);clip-path:polygon(0 100%,0 50%,6% 28%,12% 52%,19% 18%,26% 54%,33% 26%,41% 56%,48% 20%,56% 54%,63% 28%,71% 56%,79% 22%,87% 54%,94% 30%,100% 50%,100% 100%)}
+
+.ph--desert{background:radial-gradient(circle at 70% 22%,#FFF0C9 0 7%,transparent 7.6%),linear-gradient(180deg,#E9A877 0%,#F0C99B 52%,#F5E0BB 100%)}
+.ph--desert::before{height:46%;background:linear-gradient(180deg,#D88F5C,#B8693B);clip-path:ellipse(75% 100% at 28% 100%)}
+.ph--desert::after{height:32%;background:linear-gradient(180deg,#B8693B,#8E4A2A);clip-path:ellipse(70% 100% at 82% 100%)}
+
+.ph--city{background:radial-gradient(circle at 24% 26%,#FBE9C6 0 6%,transparent 6.6%),linear-gradient(180deg,#C98F78 0%,#E8C9A2 60%,#F1DFBF 100%)}
+.ph--city::before{height:52%;background:linear-gradient(180deg,#7B4E3F,#4A2E27);clip-path:polygon(0 100%,0 56%,8% 56%,8% 38%,16% 38%,16% 62%,24% 62%,24% 30%,28% 14%,32% 30%,32% 58%,42% 58%,42% 40%,52% 40%,52% 64%,60% 64%,60% 34%,64% 18%,68% 34%,68% 60%,78% 60%,78% 44%,88% 44%,88% 58%,100% 58%,100% 100%)}
+.ph--city::after{height:20%;background:linear-gradient(180deg,#3A2420,#271714)}
+
+.ph--person{background:radial-gradient(circle at 50% 36%,#E9DFCC 0 15%,transparent 15.6%),linear-gradient(180deg,#8FA595,#4F7365)}
+.ph--person::after{height:42%;left:14%;right:14%;background:#E9DFCC;border-radius:50% 50% 0 0/80% 80% 0 0}
+
+.ph--night{background:radial-gradient(circle at 78% 22%,#F6F1E7 0 3%,transparent 3.6%),linear-gradient(180deg,#0F2A24,#1F4A3E)}
+.ph--night::before{height:55%;background:linear-gradient(180deg,#1A4237,#0B1F1A);clip-path:polygon(0 100%,0 50%,16% 30%,32% 52%,48% 20%,64% 50%,80% 30%,100% 50%,100% 100%)}
+
+/* ---------- Chips and small UI ---------- */
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:500;background:var(--beige);color:var(--forest)}
+.chip--glass{background:var(--glass-light);color:var(--ivory);border:1px solid var(--glass-line)}
+.chip--warn{background:#F3D9CB;color:#7C3418}
+.chip--ok{background:var(--sage-soft);color:var(--forest)}

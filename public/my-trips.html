@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My trips | Plan 2 Go</title>
+  <meta name="description" content="Plan 2 Go: plan trips and find travel companions.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="app-main">
+<div class="wrap"><div class="page-head"><div><h1>My trips</h1><p>Every trip you have planned, with dates, distance and budget status.</p></div>
+<div class="page-head__actions"><a class="btn-p2g btn-p2g--forest" href="trip-planner.html">Plan a new trip</a></div></div><div class="route-rule"></div>
+<div class="p2g-tabs" id="tabs" role="tablist" aria-label="Filter trips"><button type="button" role="tab" data-f="all" aria-selected="true">All</button><button type="button" role="tab" data-f="upcoming" aria-selected="false">Upcoming</button><button type="button" role="tab" data-f="past" aria-selected="false">Past</button><button type="button" role="tab" data-f="draft" aria-selected="false">Drafts</button></div>
+<div id="list"><div class="loading"><div class="spinner"></div>Loading</div></div></div>
+</main>
+<div id="p2g-footer"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+
+<script src="js/shell.js"></script>
+<script src="js/my-trips.js"></script>
+</body>
+</html>

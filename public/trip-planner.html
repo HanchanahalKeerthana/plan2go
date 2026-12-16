@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan a trip | Plan 2 Go</title>
+  <meta name="description" content="Plan 2 Go: plan trips and find travel companions.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="app-main medium">
+<div class="wrap">
+<div class="page-head"><div><h1>Plan a trip</h1><p>Choose where you start and where you are going. We suggest places nearby, then build a day-wise route.</p></div></div>
+<div class="route-rule"></div>
+<ol class="stepper" aria-label="Steps"><li class="active" data-step="1"><span>1</span>Trip details</li><li data-step="2"><span>2</span>Choose places</li><li data-step="3"><span>3</span>Review and create</li></ol>
+<div class="row g-4"><div class="col-lg-8">
+<section id="s1" class="panel"><form id="detailsForm" novalidate>
+<div class="row g-3">
+<div class="col-12"><label class="form-label" for="title">Trip name (optional)</label><input class="form-control" id="title" name="title" maxlength="100" placeholder="For example: Karnataka circuit"></div>
+<div class="col-12"><label class="form-label" for="start">Starting from</label><div><input class="form-control" id="start" name="start" placeholder="City or town" required></div></div>
+<div class="col-12"><label class="form-label" for="dest">Destinations</label><div><input class="form-control" id="dest" name="destinations" placeholder="Search and add a destination"></div>
+<div class="dest-chips" id="destChips" aria-live="polite"></div><div class="field-hint">Add up to 6. Destinations are visited in the order listed.</div></div>
+<div class="col-sm-6"><label class="form-label" for="sd">Start date</label><input class="form-control" id="sd" name="start_date" type="date" required></div>
+<div class="col-sm-6"><label class="form-label" for="ed">End date</label><input class="form-control" id="ed" name="end_date" type="date" required></div>
+<div class="col-sm-6"><label class="form-label" for="tr">Travellers</label><input class="form-control" id="tr" name="travellers" type="number" min="1" max="50" value="2"></div>
+<div class="col-sm-6"><label class="form-label" for="bd">Total budget (INR)</label><input class="form-control" id="bd" name="budget" type="number" min="1" step="100" placeholder="For example: 40000"></div>
+</div><div class="mt-4"><button class="btn-p2g btn-p2g--forest" type="submit">Continue to places</button></div></form></section>
+<section id="s2" class="panel" hidden><div id="suggestions"></div>
+<div class="mt-4 cluster"><button class="btn-p2g btn-p2g--line" type="button" id="back2">Back</button><button class="btn-p2g btn-p2g--forest" type="button" id="to3">Continue to review</button></div></section>
+<section id="s3" class="panel" hidden><h2 class="section-title">Review</h2><div id="review"></div><div id="createErr"></div>
+<div class="mt-4 cluster"><button class="btn-p2g btn-p2g--line" type="button" id="back3">Back</button><button class="btn-p2g btn-p2g--forest" type="button" id="create">Create itinerary</button></div></section>
+</div>
+<aside class="col-lg-4"><div class="panel sticky-summary"><h2 class="section-title" style="font-size:1.2rem">Your trip</h2><div id="summary"><p class="muted">Details appear here as you fill them in.</p></div>
+<p class="small-note mt-3">Distances use real road routing when available and are clearly marked as estimates when not. Costs are approximate.</p></div></aside></div></div>
+</main>
+<div id="p2g-footer"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+
+<script src="js/shell.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>

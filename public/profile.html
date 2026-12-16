@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Plan 2 Go</title>
+  <meta name="description" content="Plan 2 Go: plan trips and find travel companions.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="app-main medium">
+<div class="wrap">
+<div class="page-head"><div><h1>Your profile</h1><p>Other travellers see your username, age, city, interests and photo. Your email and date of birth stay private.</p></div></div>
+<div class="route-rule"></div>
+<div id="welcome"></div>
+<div class="row g-4">
+<div class="col-lg-5"><section class="panel" aria-labelledby="ph">
+<h2 class="section-title" id="ph">Photo</h2>
+<div class="cluster mb-3"><div id="avatarBox"></div><div><input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
+<button class="btn-p2g btn-p2g--line" type="button" id="photoBtn">Upload photo</button> <button class="btn-p2g btn-p2g--line" type="button" id="photoDel" hidden>Remove</button>
+<div class="field-hint">JPG, PNG or WebP, up to 5 MB.</div></div></div>
+<hr><h2 class="section-title">Change password</h2>
+<form id="pwForm" novalidate>
+<div class="mb-3"><label class="form-label" for="cur">Current password</label><input class="form-control" id="cur" name="current_password" type="password" autocomplete="current-password"></div>
+<div class="mb-3"><label class="form-label" for="np">New password</label><input class="form-control" id="np" name="new_password" type="password" autocomplete="new-password"><div class="field-hint">8+ characters with upper and lower case letters and a special character.</div></div>
+<div class="mb-3"><label class="form-label" for="cp">Confirm new password</label><input class="form-control" id="cp" name="confirm_password" type="password" autocomplete="new-password"></div>
+<button class="btn-p2g btn-p2g--forest" type="submit">Change password</button></form></section></div>
+<div class="col-lg-7"><section class="panel" aria-labelledby="det"><h2 class="section-title" id="det">Details</h2>
+<form id="profileForm" novalidate>
+<div class="row g-3"><div class="col-sm-6"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" maxlength="30"></div>
+<div class="col-sm-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" disabled></div>
+<div class="col-sm-6"><label class="form-label" for="dob">Date of birth</label><input class="form-control" id="dob" name="date_of_birth" type="date"><div class="field-hint">Used for your age. Companion features need you to be 18 or over.</div></div>
+<div class="col-sm-6"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender" name="gender"><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="non-binary">Non-binary</option></select></div>
+<div class="col-12"><label class="form-label" for="city">Home city</label><input class="form-control" id="city" name="home_city" maxlength="80"></div>
+<div class="col-12"><span class="form-label d-block">Travel interests</span><div class="check-chips" id="prefs" role="group" aria-label="Travel interests"></div></div>
+<div class="col-12"><label class="form-label" for="bio">About you</label><textarea class="form-control" id="bio" name="bio" maxlength="300"></textarea><div class="field-hint">Up to 300 characters.</div></div></div>
+<div class="mt-4"><button class="btn-p2g btn-p2g--forest" type="submit">Save profile</button></div></form></section>
+<section class="panel mt-4" aria-labelledby="bl"><h2 class="section-title" id="bl">Blocked travellers</h2><div id="blocked" class="place-list"></div></section></div></div></div>
+</main>
+<div id="p2g-footer"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

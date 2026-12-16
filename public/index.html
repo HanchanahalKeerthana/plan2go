@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan 2 Go: plan trips and find travel companions</title>
+  <meta name="description" content="Plan day-wise trips with real road distances, discover places shared by travellers, and meet people heading the same way.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===== Floating navigation (copied into every page) ===== -->
+<div class="p2g-nav">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
+    <a class="p2g-brand" href="index.html" aria-label="Plan 2 Go home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C4673F"/><path d="M7 22c4-1 4-8 9-8s4 6 9 4" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="22" r="2.4" fill="#F6F1E7"/><circle cx="25" cy="18" r="2.4" fill="#12332B" stroke="#F6F1E7" stroke-width="1.6"/></svg>
+      Plan 2 Go
+    </a>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="discover.html">Discover</a></li>
+        <li class="nav-item"><a class="nav-link" href="trip-planner.html">Plan a trip</a></li>
+        <li class="nav-item"><a class="nav-link" href="companions.html">Companions</a></li>
+        <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+      </ul>
+      <div class="p2g-nav__actions">
+        <a class="nav-link" href="login.html">Log in</a>
+        <a class="btn-p2g btn-p2g--primary" href="register.html">Start planning</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ===== 1. HERO ===== -->
+<header class="hero">
+  <div class="hero__scene" aria-hidden="true">
+    <div class="hero__layer hero__layer--far"></div>
+    <div class="hero__layer hero__layer--mid"></div>
+    <div class="hero__layer hero__layer--near"></div>
+  </div>
+  <!-- ADD LANDING PAGE HERO IMAGE HERE: public/assets/images/hero/travel-hero.jpg (wide landscape; mountains, ocean or forest) -->
+  <img class="hero__img" src="assets/images/hero/travel-hero.jpg" alt="" fetchpriority="high">
+  <div class="hero__shade"></div>
+
+  <!-- Decorative route that draws itself once on load -->
+  <svg class="hero__route" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="route-ghost" d="M -20 300 C 220 230, 330 380, 560 300 S 900 150, 1060 260 C 1180 340, 1240 392, 1300 380"/>
+    <path class="route-line" pathLength="1" d="M -20 300 C 220 230, 330 380, 560 300 S 900 150, 1060 260 C 1180 340, 1240 392, 1300 380"/>
+    <circle class="route-stop" cx="560" cy="300" r="7"/>
+    <circle class="route-stop" cx="1060" cy="260" r="7"/>
+    <circle class="route-end" cx="1300" cy="380" r="12"/>
+  </svg>
+
+  <div class="wrap hero__inner">
+    <div>
+      <h1 class="hero__title"><span>Your Journey.</span><span>Your People.</span><span>Your Story.</span></h1>
+      <p class="hero__lead">Discover extraordinary destinations, create unforgettable journeys and connect with people who share your passion for travelling.</p>
+      <div class="hero__cta">
+        <a class="btn-p2g btn-p2g--primary" href="discover.html">Explore Destinations</a>
+        <a class="btn-p2g btn-p2g--light" href="trip-planner.html">Start Planning</a>
+      </div>
+    </div>
+    <aside class="hero__chip glass" aria-label="Sample trip preview">
+      <h2>Sample trip</h2>
+      <ol>
+        <li><i></i>Bengaluru</li>
+        <li><i></i>Hampi</li>
+        <li><i></i>Gokarna</li>
+      </ol>
+      <small>Road distances and drive times appear once you plan your own trip.</small>
+    </aside>
+  </div>
+</header>
+
+<!-- ===== 2. INTRODUCTION ===== -->
+<section class="section intro" aria-labelledby="intro-h">
+  <div class="wrap intro__grid">
+    <div>
+      <h2 id="intro-h" class="intro__statement">A trip starts as a dozen open tabs.</h2>
+      <p class="intro__body">Plan 2 Go puts the pieces in one place: the places you want to see, the route between them, a rough idea of the cost, and the people who might want to come along.</p>
+      <p class="intro__body">You stay in charge. We suggest, estimate and warn. You decide.</p>
+      <a class="btn-p2g btn-p2g--line" href="#how">See how it works</a>
+    </div>
+    <div class="stack" role="group" aria-label="Collage of travel photographs">
+      <!-- ADD INTRODUCTION IMAGE 1 HERE: public/assets/images/general/intro-1.jpg (portrait, 3:4) -->
+      <div class="ph ph--forest stack__a"><img class="ph__img" src="assets/images/general/intro-1.jpg" alt="" loading="lazy"></div>
+      <!-- ADD INTRODUCTION IMAGE 2 HERE: public/assets/images/general/intro-2.jpg (portrait, 4:5) -->
+      <div class="ph ph--mountain stack__b"><img class="ph__img" src="assets/images/general/intro-2.jpg" alt="" loading="lazy"></div>
+      <!-- ADD INTRODUCTION IMAGE 3 HERE: public/assets/images/general/intro-3.jpg (landscape, 5:4) -->
+      <div class="ph ph--beach stack__c"><img class="ph__img" src="assets/images/general/intro-3.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. DISCOVER DESTINATIONS ===== -->
+<section class="section discover" aria-labelledby="discover-h">
+  <div class="wrap">
+    <div class="discover__head">
+      <h2 id="discover-h">Start with a feeling, not a destination</h2>
+      <p>Browse by landscape or search a place by name. No trip needed.</p>
+    </div>
+    <div class="strip">
+      <a class="strip__panel" href="discover.html?category=mountains">
+        <!-- ADD DISCOVER IMAGE (MOUNTAINS) HERE: public/assets/images/destinations/mountains.jpg -->
+        <div class="ph ph--mountain ph--zoom" role="img" aria-label="Mountains"><img class="ph__img" src="assets/images/destinations/mountains.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div>
+        <span class="strip__title">Mountains</span>
+        <span class="strip__desc">Cool air, long ridgelines and roads worth the climb.</span>
+      </a>
+      <a class="strip__panel" href="discover.html?category=beaches">
+        <!-- ADD DISCOVER IMAGE (BEACHES) HERE: public/assets/images/destinations/beach.jpg -->
+        <div class="ph ph--beach ph--zoom" role="img" aria-label="Beaches"><img class="ph__img" src="assets/images/destinations/beach.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div>
+        <span class="strip__title">Beaches</span>
+        <span class="strip__desc">Quiet coves, long coastlines and slow evenings.</span>
+      </a>
+      <a class="strip__panel" href="discover.html?category=forests">
+        <!-- ADD DISCOVER IMAGE (FORESTS) HERE: public/assets/images/destinations/forest.jpg -->
+        <div class="ph ph--forest ph--zoom" role="img" aria-label="Forests"><img class="ph__img" src="assets/images/destinations/forest.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div>
+        <span class="strip__title">Forests</span>
+        <span class="strip__desc">Mist, waterfalls and trails under a green roof.</span>
+      </a>
+      <a class="strip__panel" href="discover.html?category=deserts">
+        <!-- ADD DISCOVER IMAGE (DESERTS) HERE: public/assets/images/destinations/desert.jpg -->
+        <div class="ph ph--desert ph--zoom" role="img" aria-label="Deserts"><img class="ph__img" src="assets/images/destinations/desert.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div>
+        <span class="strip__title">Deserts</span>
+        <span class="strip__desc">Open sky, dunes and forts that glow at sunset.</span>
+      </a>
+      <a class="strip__panel" href="discover.html?category=heritage">
+        <!-- ADD DISCOVER IMAGE (HERITAGE CITIES) HERE: public/assets/images/destinations/heritage-city.jpg -->
+        <div class="ph ph--city ph--zoom" role="img" aria-label="Heritage cities"><img class="ph__img" src="assets/images/destinations/heritage-city.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div>
+        <span class="strip__title">Heritage cities</span>
+        <span class="strip__desc">Temples, palaces and old streets with stories.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. PLAN YOUR JOURNEY ===== -->
+<section class="section plan" aria-labelledby="plan-h">
+  <div class="wrap plan__grid">
+    <div>
+      <h2 id="plan-h">One route, every day laid out</h2>
+      <ul class="plan__list">
+        <li><strong>A day-by-day itinerary</strong><span>Pick the places you like. Plan 2 Go arranges them across your dates, and you can rearrange them.</span></li>
+        <li><strong>Real road distances</strong><span>Distance and drive time between each stop, calculated on actual roads rather than in a straight line.</span></li>
+        <li><strong>A budget check you can ignore</strong><span>If the estimate runs over your budget you get a warning. You can still save the trip.</span></li>
+        <li><strong>Your wishlist, in context</strong><span>Saved places near your route are suggested. Far-away ones come with a clear warning first.</span></li>
+      </ul>
+      <a class="btn-p2g btn-p2g--forest" href="trip-planner.html">Plan a trip</a>
+    </div>
+    <div class="tilt-wrap">
+      <div class="mock tilt tilt--alt" role="img" aria-label="Sample itinerary preview">
+        <div class="mock__bar"><span>Bengaluru to Gokarna, 3 days</span><span class="chip chip--glass">Sample</span></div>
+        <div class="mock__map">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M20 130 C 90 120, 110 60, 190 80 S 300 140, 380 40" fill="none" stroke="rgba(246,241,231,.3)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+            <path d="M20 130 C 90 120, 110 60, 190 80 S 300 140, 380 40" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="130" r="6" fill="#F6F1E7"/><circle cx="190" cy="80" r="6" fill="#F6F1E7"/><circle cx="380" cy="40" r="9" fill="#C4673F" stroke="#F6F1E7" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="mock__days">
+          <div class="mock__day"><b>Day 1</b><p>Drive from Bengaluru, evening walk in Hampi</p></div>
+          <div class="mock__day"><b>Day 2</b><p>Virupaksha Temple, Vittala Temple, coracle ride</p></div>
+          <div class="mock__day"><b>Day 3</b><p>Drive to Gokarna and sunset at Kudle Beach</p></div>
+        </div>
+        <div class="mock__foot">
+          <span class="chip chip--ok">Within budget</span>
+          <span class="chip chip--glass">Approximate estimate</span>
+          <p class="mock__note">Illustration only. Your trips show real road distances and costs for your own plan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. FIND TRAVEL COMPANIONS ===== -->
+<section class="section companions" aria-labelledby="comp-h">
+  <div class="wrap companions__grid">
+    <div>
+      <h2 id="comp-h">Find people heading your way</h2>
+      <p>Share where and when you want to go. Plan 2 Go looks for overlapping destinations and dates, not identical itineraries. Nobody is connected until you both agree.</p>
+      <a class="btn-p2g btn-p2g--primary" href="companions.html">Find companions</a>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Companion matching is for travellers aged 18 and over. Profiles show a first name, home city and trip plans. Your email, date of birth and wishlist stay private.</span>
+      </div>
+    </div>
+    <div>
+      <div class="fan" role="group" aria-label="Sample traveller profiles">
+        <article class="tcard">
+          <!-- ADD TRAVELLER PROFILE PHOTO 1 HERE: public/assets/images/profiles/traveller-1.jpg (portrait) -->
+          <div class="ph ph--person" role="img" aria-label="Sample traveller"><img class="ph__img" src="assets/images/profiles/traveller-1.jpg" alt="" loading="lazy"></div>
+          <div class="tcard__body"><h3>Meera</h3><p class="tcard__city">Mysuru</p><p class="tcard__trip">Hampi in mid-February</p><span class="chip">Dates overlap</span><span class="chip">Heritage</span></div>
+        </article>
+        <article class="tcard">
+          <!-- ADD TRAVELLER PROFILE PHOTO 2 HERE: public/assets/images/profiles/traveller-2.jpg (portrait) -->
+          <div class="ph ph--person" role="img" aria-label="Sample traveller"><img class="ph__img" src="assets/images/profiles/traveller-2.jpg" alt="" loading="lazy"></div>
+          <div class="tcard__body"><h3>Arjun</h3><p class="tcard__city">Hubballi</p><p class="tcard__trip">Hampi and Gokarna</p><span class="chip">Same route</span><span class="chip">Beaches</span></div>
+        </article>
+        <article class="tcard">
+          <!-- ADD TRAVELLER PROFILE PHOTO 3 HERE: public/assets/images/profiles/traveller-3.jpg (portrait) -->
+          <div class="ph ph--person" role="img" aria-label="Sample traveller"><img class="ph__img" src="assets/images/profiles/traveller-3.jpg" alt="" loading="lazy"></div>
+          <div class="tcard__body"><h3>Sana</h3><p class="tcard__city">Pune</p><p class="tcard__trip">Gokarna, a week later</p><span class="chip">Close dates</span><span class="chip">Trekking</span></div>
+        </article>
+      </div>
+      <p style="text-align:center;margin:0 auto;font-size:var(--fs-xs)">Sample profiles for illustration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. TRAVEL COMMUNITY ===== -->
+<section class="section community" aria-labelledby="comm-h">
+  <div class="wrap">
+    <div class="community__head">
+      <h2 id="comm-h">See places through other travellers' photos</h2>
+      <p>Every post carries a location, so you can save it to your wishlist and plan around it. Lesser-known spots show up here first.</p>
+      <a class="btn-p2g btn-p2g--line" href="community.html">Browse the community</a>
+    </div>
+    <div class="wall">
+      <!-- ADD COMMUNITY POST IMAGE 1 HERE: public/assets/images/community/post-1.jpg (tall) -->
+      <a class="post post--tall" href="community.html"><div class="ph ph--mountain ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-1.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Spiti Valley</div><p class="post__cap">Key Monastery in the last light of the day.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 2 HERE: public/assets/images/community/post-2.jpg -->
+      <a class="post" href="community.html"><div class="ph ph--beach ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-2.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Gokarna</div><p class="post__cap">Quiet end of the beach on a weekday.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 3 HERE: public/assets/images/community/post-3.jpg (tall) -->
+      <a class="post post--tall" href="community.html"><div class="ph ph--forest ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-3.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Coorg</div><p class="post__cap">Mist before nine, coffee estates after.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 4 HERE: public/assets/images/community/post-4.jpg -->
+      <a class="post" href="community.html"><div class="ph ph--desert ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-4.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Jaisalmer</div><p class="post__cap">Fort lanes before the crowds arrive.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 5 HERE: public/assets/images/community/post-5.jpg (tall) -->
+      <a class="post post--tall" href="community.html"><div class="ph ph--city ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-5.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Hampi</div><p class="post__cap">Sunrise over the boulders is worth the early start.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 6 HERE: public/assets/images/community/post-6.jpg (tall) -->
+      <a class="post post--tall" href="community.html"><div class="ph ph--mountain ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-6.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Munnar</div><p class="post__cap">Tea terraces from a viewpoint few people mention.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 7 HERE: public/assets/images/community/post-7.jpg -->
+      <a class="post" href="community.html"><div class="ph ph--forest ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-7.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Dandeli</div><p class="post__cap">River camp with the water a few steps away.</p></div></a>
+      <!-- ADD COMMUNITY POST IMAGE 8 HERE: public/assets/images/community/post-8.jpg -->
+      <a class="post" href="community.html"><div class="ph ph--beach ph--zoom" role="img" aria-label="Sample community post"><img class="ph__img" src="assets/images/community/post-8.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="post__text"><div class="post__place">Varkala</div><p class="post__cap">Cliff walk at golden hour.</p></div></a>
+    </div>
+    <p style="margin:1rem 0 0;font-size:var(--fs-xs);color:#58645e">Sample posts for illustration. Real posts come from Plan 2 Go members.</p>
+  </div>
+</section>
+
+<!-- ===== 7. FEATURED DESTINATIONS ===== -->
+<section class="section featured" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="featured__head">
+      <h2 id="feat-h">Featured destinations</h2>
+      <a class="btn-p2g btn-p2g--line" href="discover.html">See all destinations</a>
+    </div>
+    <div class="feat tilt-wrap">
+      <!-- ADD FEATURED DESTINATION 1 (LARGE) HERE: public/assets/images/destinations/featured-1.jpg (landscape or portrait, at least 1200px) -->
+      <a class="feat__item feat__item--lead tilt" href="discover.html?place=hampi"><div class="ph ph--city ph--zoom" role="img" aria-label="Hampi"><img class="ph__img" src="assets/images/destinations/featured-1.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="feat__text"><h3>Hampi</h3><p>Boulder-strewn ruins of an old empire, best explored over two slow days.</p></div></a>
+      <!-- ADD FEATURED DESTINATION 2 HERE: public/assets/images/destinations/featured-2.jpg -->
+      <a class="feat__item tilt tilt--alt" href="discover.html?place=gokarna"><div class="ph ph--beach ph--zoom" role="img" aria-label="Gokarna"><img class="ph__img" src="assets/images/destinations/featured-2.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="feat__text"><h3>Gokarna</h3><p>Temple town with a string of quiet beaches.</p></div></a>
+      <!-- ADD FEATURED DESTINATION 3 HERE: public/assets/images/destinations/featured-3.jpg -->
+      <a class="feat__item tilt" href="discover.html?place=coorg"><div class="ph ph--forest ph--zoom" role="img" aria-label="Coorg"><img class="ph__img" src="assets/images/destinations/featured-3.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="feat__text"><h3>Coorg</h3><p>Coffee hills, waterfalls and cool mornings.</p></div></a>
+      <!-- ADD FEATURED DESTINATION 4 HERE: public/assets/images/destinations/featured-4.jpg -->
+      <a class="feat__item feat__item--wide tilt tilt--alt" href="discover.html?place=spiti-valley"><div class="ph ph--mountain ph--zoom" role="img" aria-label="Spiti Valley"><img class="ph__img" src="assets/images/destinations/featured-4.jpg" alt="" loading="lazy"><div class="ph__shade"></div></div><div class="feat__text"><h3>Spiti Valley</h3><p>High-altitude desert, monasteries and very big skies.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. HOW IT WORKS ===== -->
+<section class="section how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="how__head"><h2 id="how-h">From idea to itinerary in four steps</h2></div>
+    <ol class="steps">
+      <li class="step"><span class="step__n">1</span><div><h3>Set your route</h3><p>Enter where you start, where you want to go, your dates, how many are travelling and your budget.</p></div></li>
+      <li class="step"><span class="step__n">2</span><div><h3>Choose places</h3><p>Browse attractions and community-shared spots near your route, and pull in places from your wishlist.</p></div></li>
+      <li class="step"><span class="step__n">3</span><div><h3>Check distance and cost</h3><p>See road distance, drive time and an approximate cost for each day, then adjust until it feels right.</p></div></li>
+      <li class="step"><span class="step__n">4</span><div><h3>Save it, then find company</h3><p>Save the trip to edit later. If you want company, start a companion search for the same dates.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 9. CALL TO ACTION ===== -->
+<section class="cta" aria-labelledby="cta-h">
+  <!-- ADD CALL-TO-ACTION BACKGROUND IMAGE HERE: public/assets/images/general/cta-background.jpg (wide landscape) -->
+  <div class="ph ph--night" role="img" aria-label="Landscape at dusk"><img class="ph__img" src="assets/images/general/cta-background.jpg" alt="" loading="lazy"></div>
+  <div class="cta__shade"></div>
+  <div class="cta__panel glass">
+    <h2 id="cta-h">Start with one place you want to see</h2>
+    <p>Create a free account, save a destination, and let the route take shape around it.</p>
+    <div class="cta__buttons">
+      <a class="btn-p2g btn-p2g--primary" href="register.html">Create your account</a>
+      <a class="btn-p2g btn-p2g--light" href="discover.html">Browse destinations first</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 10. FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="p2g-brand" href="index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C4673F"/><path d="M7 22c4-1 4-8 9-8s4 6 9 4" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="22" r="2.4" fill="#F6F1E7"/><circle cx="25" cy="18" r="2.4" fill="#12332B" stroke="#F6F1E7" stroke-width="1.6"/></svg>
+          Plan 2 Go
+        </a>
+        <p>Plan trips, discover places and find travel companions in one place.</p>
+      </div>
+      <div><h3>Explore</h3><ul><li><a href="discover.html">Discover</a></li><li><a href="community.html">Community</a></li><li><a href="wishlist.html">Wishlist</a></li></ul></div>
+      <div><h3>Plan</h3><ul><li><a href="trip-planner.html">Plan a trip</a></li><li><a href="my-trips.html">My trips</a></li><li><a href="companions.html">Companions</a></li></ul></div>
+      <div><h3>Account</h3><ul><li><a href="login.html">Log in</a></li><li><a href="register.html">Create account</a></li><li><a href="profile.html">Profile</a></li></ul></div>
+    </div>
+    <div class="site-footer__fine">
+      <span>Distances and costs are approximate. Plan 2 Go does not book travel or take payments.</span>
+      <span>&copy; 2026 Plan 2 Go</span>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/img-fallback.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share a place | Plan 2 Go</title>
+  <meta name="description" content="Plan 2 Go: plan trips and find travel companions.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="app-main narrow">
+<div class="wrap"><div class="page-head"><div><h1 id="h">Share a place</h1><p>Add up to 4 photos and tell travellers what it was like.</p></div></div><div class="route-rule"></div>
+<form class="panel" id="postForm" novalidate>
+<div class="mb-3" id="imgBlock"><span class="form-label d-block">Photos</span><div class="upload-drop"><input type="file" id="files" name="images" accept="image/jpeg,image/png,image/webp" multiple hidden><button class="btn-p2g btn-p2g--line" type="button" id="pick">Choose photos</button><div class="field-hint">JPG, PNG or WebP. Up to 4 photos, 5 MB each.</div><div class="upload-previews" id="prev"></div></div></div>
+<div class="mb-3"><label class="form-label" for="place">Place</label><div><input class="form-control" id="place" name="location" placeholder="Search for the place you visited"></div></div>
+<div class="mb-3"><label class="form-label" for="caption">Caption</label><textarea class="form-control" id="caption" name="caption" maxlength="1000" placeholder="What should other travellers know?"></textarea></div>
+<button class="btn-p2g btn-p2g--forest" type="submit" id="go">Publish</button> <a class="btn-p2g btn-p2g--line" href="community.html">Cancel</a></form></div>
+</main>
+<div id="p2g-footer"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+
+<script src="js/shell.js"></script>
+<script src="js/create-post.js"></script>
+</body>
+</html>

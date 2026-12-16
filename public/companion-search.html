@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My companion searches | Plan 2 Go</title>
+  <meta name="description" content="Plan 2 Go: plan trips and find travel companions.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="p2g-nav"></div>
+<main id="main" class="app-main medium">
+<div class="wrap"><div class="page-head"><div><h1>My companion searches</h1><p>Tell us where and when you are travelling. Active searches cannot overlap in time.</p></div>
+<div class="page-head__actions"><a class="btn-p2g btn-p2g--line" href="companions.html">See matches</a></div></div><div class="route-rule"></div>
+<div id="gate"></div>
+<div class="row g-4"><div class="col-lg-5"><section class="panel"><h2 class="section-title" id="formTitle">New search</h2>
+<form id="sf" novalidate><div class="mb-3"><label class="form-label" for="dq">Destinations</label><div><input class="form-control" id="dq" name="destinations" placeholder="Search and add a destination"></div><div class="cluster mt-2" id="dchips"></div><div class="field-hint">Add up to 5.</div></div>
+<div class="row g-2 mb-3"><div class="col-6"><label class="form-label" for="sd">Start date</label><input class="form-control" id="sd" name="start_date" type="date"></div><div class="col-6"><label class="form-label" for="ed">End date</label><input class="form-control" id="ed" name="end_date" type="date"></div></div>
+<div class="mb-3"><label class="form-label" for="st">Travel style</label><select class="form-select" id="st" name="travel_style"><option value="">No preference</option><option value="budget">Budget</option><option value="balanced">Balanced</option><option value="comfort">Comfort</option></select></div>
+<div class="mb-3"><span class="form-label d-block">Interests</span><div class="check-chips" id="ints" role="group" aria-label="Interests" data-name="interests"></div></div>
+<div class="mb-3"><label class="form-label" for="nt">Notes</label><textarea class="form-control" id="nt" name="notes" maxlength="300" placeholder="Pace, plans, anything useful"></textarea></div>
+<button class="btn-p2g btn-p2g--forest" type="submit" id="sbtn">Save search</button> <button class="btn-p2g btn-p2g--line" type="button" id="cancelEdit" hidden>Cancel edit</button></form></section></div>
+<div class="col-lg-7"><div id="list"><div class="loading"><div class="spinner"></div>Loading</div></div></div></div></div>
+</main>
+<div id="p2g-footer"></div>
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/img-fallback.js"></script>
+
+<script src="js/shell.js"></script>
+<script src="js/companion-search.js"></script>
+</body>
+</html>
