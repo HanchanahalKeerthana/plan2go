@@ -95,7 +95,21 @@ textarea.form-control{min-height:110px}
 .empty p{margin-inline:auto}
 
 /* ---- Avatars ---- */
-.avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;position:relative}
+.avatar{
+  display:inline-block;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  overflow:hidden;
+  flex:none;
+  position:relative;
+}
+
+.avatar .ph{
+  position:absolute;
+  inset:0;
+}
+
 .avatar--lg{width:96px;height:96px}
 .avatar--sm{width:34px;height:34px}
 
