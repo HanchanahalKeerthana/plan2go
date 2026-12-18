@@ -16,11 +16,34 @@
     });
   }
   document.getElementById('pick').addEventListener('click', function () { input.click(); });
-  input.addEventListener('change', function () {
-    Array.prototype.forEach.call(input.files, function (x) { if (files.length < 4) files.push(x); });
-    if (input.files.length + files.length > 4 && files.length >= 4) ui.toast('Only the first 4 photos are used.');
-    input.value = ''; drawPrev();
-  });
+  
+input.addEventListener('change', function () {
+    var MAX_BYTES = 700 * 1024;
+    var allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    var rejected = false;
+
+    Array.prototype.forEach.call(input.files, function (x) {
+      if (files.length >= 4) {
+        rejected = true;
+        return;
+      }
+
+      if (!allowedTypes.includes(x.type) || x.size > MAX_BYTES) {
+        rejected = true;
+        return;
+      }
+
+      files.push(x);
+    });
+
+    if (rejected) {
+      ui.toast('Only JPG, PNG or WebP photos up to 700 KB each are allowed. Maximum 4 photos.');
+    }
+
+    input.value = '';
+    drawPrev();
+});
+
   if (editId) {
     document.getElementById('h').textContent = 'Edit post'; document.getElementById('go').textContent = 'Save changes'; document.getElementById('imgBlock').hidden = true;
     P2G.ready.then(function () { return P2G.api.get('/api/posts/' + encodeURIComponent(editId)); }).then(function (r) {
